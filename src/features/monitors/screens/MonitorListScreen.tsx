@@ -4,7 +4,10 @@ import { View } from 'react-native';
 
 import type { Monitor } from '@/features/dashboard/types';
 import { loadMonitors, removeMonitor } from '@/features/monitors/api';
+import { AnalyticsPanel } from '@/features/monitors/components/AnalyticsPanel';
+import { IncidentPanel } from '@/features/monitors/components/IncidentPanel';
 import { MonitorSummary } from '@/features/monitors/components/MonitorSummary';
+import { StatusPageCard } from '@/features/monitors/components/StatusPageCard';
 import { MonitorFormScreen } from '@/features/monitors/screens/MonitorFormScreen';
 import { useMonitorNotice } from '@/features/monitors/notice';
 import { Button, Card, ErrorMessage, LoadingIndicator, Screen, Text } from '@/shared/components';
@@ -25,6 +28,8 @@ export function MonitorListScreen() {
   const clearNotice = useMonitorNotice((state) => state.clear);
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [editingId, setEditingId] = useState<number | null>(null);
+  const [analyticsId, setAnalyticsId] = useState<number | null>(null);
+  const [incidentId, setIncidentId] = useState<number | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<number | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -133,6 +138,7 @@ export function MonitorListScreen() {
         </Text>
         <Text variant="muted">Websites checked on the interval you set.</Text>
       </View>
+      <StatusPageCard />
       <Button label="Add monitor" onPress={() => router.push('/monitors/new')} />
       {notice ? <Notice message={notice} onDismiss={clearNotice} /> : null}
       {state.refreshError ? <ErrorMessage message={state.refreshError} onRetry={refresh} /> : null}
@@ -149,6 +155,16 @@ export function MonitorListScreen() {
           <View key={monitor.id} style={{ gap: theme.spacing.sm }}>
             <MonitorSummary monitor={monitor} />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.spacing.md }}>
+              <Button
+                label="Analytics"
+                variant="secondary"
+                onPress={() => setAnalyticsId((current) => (current === monitor.id ? null : monitor.id))}
+              />
+              <Button
+                label="Incidents"
+                variant="secondary"
+                onPress={() => setIncidentId((current) => (current === monitor.id ? null : monitor.id))}
+              />
               <Button label="Edit" variant="secondary" onPress={() => setEditingId(monitor.id)} />
               <Button
                 label="Delete"
@@ -179,6 +195,8 @@ export function MonitorListScreen() {
                 </View>
               </Card>
             ) : null}
+            {analyticsId === monitor.id ? <AnalyticsPanel monitorId={monitor.id} /> : null}
+            {incidentId === monitor.id ? <IncidentPanel monitorId={monitor.id} /> : null}
           </View>
         ))
       )}

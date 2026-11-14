@@ -34,6 +34,7 @@ function monitor(id: number, status: Monitor['status'], name = `Site ${id}`): Mo
     headerNames: [],
     lastReachable: null,
     lastAssertionsPassed: null,
+    publicOnStatus: false,
   };
 }
 

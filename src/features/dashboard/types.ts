@@ -41,4 +41,5 @@ export type Monitor = {
   headerNames: string[];
   lastReachable: boolean | null;
   lastAssertionsPassed: boolean | null;
+  publicOnStatus: boolean;
 };

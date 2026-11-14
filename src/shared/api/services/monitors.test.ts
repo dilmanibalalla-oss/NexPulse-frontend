@@ -43,6 +43,7 @@ const write = {
   headers: null,
   removeBearerToken: false,
   removeHeaders: false,
+  publicOnStatus: false,
 };
 
 function client(impl: Partial<ApiClient>): ApiClient {
@@ -94,6 +95,7 @@ describe('monitor API', () => {
           headers: [],
           removeBearerToken: true,
           removeHeaders: true,
+          publicOnStatus: false,
         });
         return { status: 201, data: monitor };
       },

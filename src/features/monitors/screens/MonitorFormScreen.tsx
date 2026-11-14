@@ -57,6 +57,7 @@ export function MonitorFormScreen({ monitorId, onFinished }: MonitorFormScreenPr
   const [removeHeaders, setRemoveHeaders] = useState(false);
   const [bearerTokenConfigured, setBearerTokenConfigured] = useState(false);
   const [savedHeaderNames, setSavedHeaderNames] = useState<string[]>([]);
+  const [publicOnStatus, setPublicOnStatus] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<MonitorFieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(monitorId != null);
@@ -97,6 +98,7 @@ export function MonitorFormScreen({ monitorId, onFinished }: MonitorFormScreenPr
         setRemoveHeaders(false);
         setBearerTokenConfigured(monitor.bearerTokenConfigured);
         setSavedHeaderNames(monitor.headerNames);
+        setPublicOnStatus(monitor.publicOnStatus);
         setLoading(false);
       },
       (error: unknown) => {
@@ -134,6 +136,7 @@ export function MonitorFormScreen({ monitorId, onFinished }: MonitorFormScreenPr
       bearerToken,
       headerName,
       headerValue,
+      publicOnStatus,
     };
     const errors = validateMonitor(values);
     setFieldErrors(errors);
@@ -168,6 +171,7 @@ export function MonitorFormScreen({ monitorId, onFinished }: MonitorFormScreenPr
           : null,
       removeBearerToken: checkType === 'API' && removeBearerToken,
       removeHeaders: checkType === 'API' && removeHeaders,
+      publicOnStatus,
     }).then(
       () => {
         useMonitorNotice
@@ -456,6 +460,24 @@ export function MonitorFormScreen({ monitorId, onFinished }: MonitorFormScreenPr
             />
           ))}
         </View>
+      </View>
+      <View
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: theme.spacing.md,
+        }}
+      >
+        <Text variant="body">{publicOnStatus ? 'Shown on the public status page' : 'Hidden from the public status page'}</Text>
+        <Switch
+          accessibilityLabel="Show on public status page"
+          value={publicOnStatus}
+          onValueChange={setPublicOnStatus}
+          disabled={saving}
+          trackColor={{ false: theme.colors.border, true: theme.colors.accent }}
+          thumbColor={theme.colors.text}
+        />
       </View>
       <View
         style={{

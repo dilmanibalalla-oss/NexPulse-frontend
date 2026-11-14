@@ -56,6 +56,66 @@ export async function removeMonitor(id: number): Promise<void> {
   }
 }
 
+export async function loadAnalytics(id: number, range: '24h' | '7d' | '30d') {
+  try {
+    const response = await http().get(`/api/monitors/${id}/analytics`, { params: { range } });
+    return response.data;
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function loadIncidents(id: number) {
+  try {
+    const response = await http().get(`/api/monitors/${id}/incidents`);
+    return response.data;
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function resolveIncident(id: number) {
+  try {
+    await http().post(`/api/incidents/${id}/resolve`);
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function setIncidentSeverity(id: number, severity: string) {
+  try {
+    await http().put(`/api/incidents/${id}/severity`, { severity });
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function addIncidentNote(id: number, message: string) {
+  try {
+    await http().post(`/api/incidents/${id}/notes`, { message });
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function loadStatusPage() {
+  try {
+    const response = await http().get('/api/status-page');
+    return response.data;
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
+export async function saveStatusPage(slug: string, companyName: string) {
+  try {
+    const response = await http().put('/api/status-page', { slug, companyName });
+    return response.data;
+  } catch (error) {
+    throw toApiError(error);
+  }
+}
+
 export async function loadCheckHistory(
   id: number,
   page: number,

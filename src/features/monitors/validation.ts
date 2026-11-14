@@ -39,6 +39,7 @@ export type MonitorFormValues = {
   bearerToken: string;
   headerName: string;
   headerValue: string;
+  publicOnStatus: boolean;
 };
 
 export function validateMonitor(values: MonitorFormValues): MonitorFieldErrors {

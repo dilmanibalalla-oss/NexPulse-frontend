@@ -20,6 +20,7 @@ const valid = {
   bearerToken: '',
   headerName: '',
   headerValue: '',
+  publicOnStatus: false,
 };
 
 describe('validateMonitor', () => {

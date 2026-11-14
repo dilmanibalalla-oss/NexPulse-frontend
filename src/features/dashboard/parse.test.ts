@@ -49,6 +49,7 @@ describe('parseMonitorList', () => {
         headerNames: [],
         lastReachable: null,
         lastAssertionsPassed: null,
+        publicOnStatus: false,
       },
     ]);
   });

@@ -115,6 +115,7 @@ function parseMonitor(data: unknown): Monitor | null {
     headerNames,
     lastReachable,
     lastAssertionsPassed,
+    publicOnStatus: data.publicOnStatus === true,
   };
 }
 

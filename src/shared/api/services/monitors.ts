@@ -23,6 +23,7 @@ export type MonitorWrite = {
   headers: { name: string; value: string }[] | null;
   removeBearerToken: boolean;
   removeHeaders: boolean;
+  publicOnStatus: boolean;
 };
 
 export async function listMonitors(client: ApiClient): Promise<Monitor[]> {
@@ -130,5 +131,6 @@ function monitorBody(input: MonitorWrite): MonitorWrite {
     headers: api ? input.headers : [],
     removeBearerToken: !api || input.removeBearerToken,
     removeHeaders: !api || input.removeHeaders,
+    publicOnStatus: input.publicOnStatus === true,
   };
 }

@@ -31,6 +31,7 @@ function monitor(overrides: Partial<Monitor> & Pick<Monitor, 'id' | 'name' | 'st
     headerNames: [],
     lastReachable: null,
     lastAssertionsPassed: null,
+    publicOnStatus: false,
     ...overrides,
   };
 }
